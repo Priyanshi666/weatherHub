@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    <header class="main-header">
+        <h1>WEATHER HUB</h1>
+        <p id="current-date"></p>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="search-box">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Enter city name...">
+                    <button type="submit" id="search-btn">Search <i class="fas fa-search"></i></button>
+                </form>
+                <button id="clear-history" class="btn-clear">Clear History</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="current-weather-card">
+                <div class="weather-info-left">
+                    <h1 id="city-name">Search a City</h1>
+                    <p id="weather-desc">Cloudy/Clear</p>
+                    <h2 id="main-temp">--°C</h2>
+                    <div class="quick-stats">
+                        <div class="stat"><span>Humidity</span><h5 id="humidity-val">--%</h5></div>
+                        <div class="stat"><span>Wind</span><h5 id="wind-val">-- m/s</h5></div>
+                        <div class="stat"><span>UV Index</span><h5 id="uv-val" class="uv-badge">Low</h5></div>
+                    </div>
+                </div>
+                <div class="weather-icon-right">
+                    <i id="main-icon" class="fas fa-sun fa-9x"></i>
+                </div>
+            </div>
+
+            <div class="graph-card">
+                <h4>24-Hour Temperature Trend</h4>
+                <canvas id="tempChart"></canvas>
+            </div>
+
+            <h3 class="section-title">5-Day Forecast</h3>
+            <div id="forecast-row" class="forecast-grid">
+                </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.9.8/dayjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
